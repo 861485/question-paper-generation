@@ -1,0 +1,26 @@
+# ============================================================
+# REQUIREMENTS.TXT
+# Automatic Question Paper Generation System
+# ============================================================
+# Install all dependencies with:
+#   pip install -r requirements.txt
+# ============================================================
+
+# Web Framework
+Flask>=2.3.0
+
+# PDF Text Extraction
+pdfplumber>=0.10.0
+
+# Alternative PDF reader (backup)
+PyPDF2>=3.0.0
+
+# DOCX file reading
+python-docx>=1.0.0
+
+# OCR for image-based syllabi (requires Tesseract installed on system)
+pytesseract>=0.3.10
+Pillow>=10.0.0
+
+# PDF Generation for export
+reportlab>=4.0.0

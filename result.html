@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QPG System – Question Paper</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     RESULT PAGE: GENERATED QUESTION PAPER
+     
+     This page displays the complete generated question paper:
+       - Header with subject, department, marks, duration
+       - PART A: MCQ questions with options + Bloom's level
+       - PART B: Short answer questions + Bloom's level
+       - PART C: Long descriptive questions + Bloom's level -->
+       - Total marks validation (STRICT)
+       - Export to PDF button
+     ============================================================ -->
+
+<div class="app-container">
+
+    <!-- LEFT SIDEBAR -->
+    <div class="sidebar">
+        <div class="logo-area">
+            <div class="logo-icon">QPG</div>
+            <div class="logo-text">Question Paper<br>Generator</div>
+        </div>
+        <nav class="progress-nav">
+            <div class="progress-step completed" id="step1">
+                <div class="step-number">✓</div>
+                <div class="step-label">Basic Details</div>
+            </div>
+            <div class="step-connector completed"></div>
+            <div class="progress-step completed" id="step2">
+                <div class="step-number">✓</div>
+                <div class="step-label">Upload Syllabus</div>
+            </div>
+            <div class="step-connector completed"></div>
+            <div class="progress-step completed" id="step3">
+                <div class="step-number">✓</div>
+                <div class="step-label">Configure Questions</div>
+            </div>
+            <div class="step-connector completed"></div>
+            <div class="progress-step active" id="step4">
+                <div class="step-number">4</div>
+                <div class="step-label">Question Paper</div>
+            </div>
+        </nav>
+
+        <!-- Action buttons in sidebar -->
+        <div class="sidebar-actions">
+            <button class="btn-export-pdf" id="btnExportPDF" onclick="exportPDF()">
+                📄 Export as PDF
+            </button>
+            <button class="btn-start-over" onclick="startOver()">
+                🔄 Start Over
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT: The Question Paper -->
+    <div class="main-content">
+
+        <!-- Top action bar -->
+        <div class="result-topbar">
+            <div class="result-topbar-title">
+                <h1 id="paperTitle">Question Paper</h1>
+                <span class="result-badge" id="examBadge">University Exam – 75 Marks</span>
+            </div>
+            <div class="result-topbar-actions">
+                <button class="btn-export-pdf-top" onclick="exportPDF()">
+                    📄 Export PDF
+                </button>
+                <button class="btn-regenerate" onclick="goToPage3()">
+                    🔄 Regenerate
+                </button>
+            </div>
+        </div>
+
+        <!-- THE QUESTION PAPER (printable area) -->
+        <div class="question-paper-container" id="questionPaperContainer">
+
+            <!-- PAPER HEADER -->
+            <div class="paper-header">
+                <div class="paper-header-top">
+                    <div class="paper-institution">EXAMINATION</div>
+                    <div class="paper-exam-type" id="resultExamType">University / Model Examination</div>
+                </div>
+                <div class="paper-subject" id="resultSubject">Subject Name</div>
+                <div class="paper-info-row">
+                    <div class="paper-info-item">
+                        <span class="paper-info-label">Department:</span>
+                        <span class="paper-info-value" id="resultDept">CSE</span>
+                    </div>
+
+                    
+                    <div class="paper-info-item">
+                        <span class="paper-info-label">Total Marks:</span>
+                        <span class="paper-info-value" id="resultMarks">75</span>
+                    </div>
+                    <div class="paper-info-item">
+                        <span class="paper-info-label">Duration:</span>
+                        <span class="paper-info-value" id="resultDuration">3 Hours</span>
+                    </div>
+                </div>
+                <div class="paper-student-row">
+                    <div class="paper-student-field">Name: _______________________________________________</div>
+                    <div class="paper-student-field">Roll No: _________________</div>
+                </div>
+            </div>
+
+            <!-- INSTRUCTIONS
+            <div class="paper-instructions">
+                <strong>Instructions:</strong> Answer all questions in Part A and Part B. 
+                In Part C, answer the required number of questions as specified. 
+                Show all your work for full marks. Write legibly.
+            </div> -->
+
+            <!-- =============================================
+                 QUESTION PARTS CONTAINER
+                 Parts A, B, C are rendered dynamically by JS
+                 ============================================= -->
+            <div class="paper-body" id="paperBody">
+                <!-- Dynamically generated by result.js -->
+            </div>
+
+            <!-- MARKS SUMMARY FOOTER -->
+            <div class="paper-footer">
+                <div class="marks-summary-table" id="marksSummaryTable">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- END OF PAPER -->
+    </div>
+</div>
+
+<!-- JavaScript for Result Page -->
+<script src="../static/js/result.js"></script>
+
+</body>
+</html>

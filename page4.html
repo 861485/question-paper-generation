@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QPG System – Question Selection</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     PAGE 4: QUESTION SELECTION & CUSTOMIZATION
+     
+     This page displays all auto-generated questions and allows:
+       - Viewing all questions grouped by Part (A, B, C)
+       - Selecting/deselecting questions via checkboxes
+       - Regenerating individual questions
+       - Real-time marks tracking to ensure total = 30 or 75
+       - Generating final question paper from selected questions
+     
+     Features:
+       - Running marks total at top
+       - Visual warning if marks don't match required total
+       - Checkbox for each question
+       - Regenerate button for each question
+       - "Select All" / "Deselect All" for each part
+       - Final "Generate Question Paper" button
+     ============================================================ -->
+
+<div class="app-container">
+
+    <!-- LEFT SIDEBAR: Progress Indicator -->
+    <div class="sidebar">
+        <div class="logo-area">
+            <div class="logo-icon">QPG</div>
+            <div class="logo-text">Question Paper<br>Generator</div>
+        </div>
+        <nav class="progress-nav">
+            <div class="progress-step completed" id="step1">
+                <div class="step-number">✓</div>
+                <div class="step-label">Basic Details</div>
+            </div>
+            <div class="step-connector completed"></div>
+            <div class="progress-step completed" id="step2">
+                <div class="step-number">✓</div>
+                <div class="step-label">Upload Syllabus</div>
+            </div>
+            <div class="step-connector completed"></div>
+            <div class="progress-step completed" id="step3">
+                <div class="step-number">✓</div>
+                <div class="step-label">Configure Questions</div>
+            </div>
+            <div class="step-connector completed"></div>
+            <div class="progress-step active" id="step4">
+                <div class="step-number">4</div>
+                <div class="step-label">Select Questions</div>
+            </div>
+            <div class="step-connector"></div>
+            <div class="progress-step" id="step5">
+                <div class="step-number">5</div>
+                <div class="step-label">Final Paper</div>
+            </div>
+        </nav>
+
+        <!-- Marks Tracker Sidebar Widget -->
+        <div class="sidebar-marks-tracker">
+            <div class="smt-title">Marks Tracker</div>
+            <div class="smt-current" id="sidebarCurrentMarks">0</div>
+            <div class="smt-separator">/</div>
+            <div class="smt-required" id="sidebarRequiredMarks">75</div>
+            <div class="smt-status" id="sidebarStatus">Select questions</div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="main-content">
+        <div class="page-header">
+            <h1>Select Questions for Your Exam Paper</h1>
+            <p class="page-subtitle">Review generated questions, select the ones you want, and customize your final paper</p>
+        </div>
+
+        <!-- TOP MARKS SUMMARY BAR -->
+        <div class="marks-tracker-bar">
+            <div class="mtb-left">
+                <div class="mtb-item">
+                    <span class="mtb-label">Required Total:</span>
+                    <span class="mtb-value" id="requiredMarks">75</span>
+                    <span class="mtb-unit">Marks</span>
+                </div>
+                <div class="mtb-divider"></div>
+                <div class="mtb-item">
+                    <span class="mtb-label">Currently Selected:</span>
+                    <span class="mtb-value" id="currentMarks">0</span>
+                    <span class="mtb-unit">Marks</span>
+                </div>
+                <div class="mtb-divider"></div>
+                <div class="mtb-item">
+                    <span class="mtb-label">Remaining:</span>
+                    <span class="mtb-value" id="remainingMarks">75</span>
+                    <span class="mtb-unit">Marks</span>
+                </div>
+            </div>
+            <div class="mtb-right">
+                <div class="marks-status-badge" id="marksStatusBadge">
+                    <span class="status-icon">⚠️</span>
+                    <span class="status-text" id="statusText">Select questions to match required marks</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUESTIONS DISPLAY AREA -->
+        <div class="questions-selection-container">
+
+            <!-- PART A SECTION -->
+            <div class="selection-part-section" id="partA-section">
+                <div class="selection-part-header">
+                    <div class="sph-left">
+                        <span class="sph-part-name">PART A</span>
+                        <span class="sph-part-type">MCQ</span>
+                        <span class="sph-marks-info" id="partA-info"></span>
+                    </div>
+                    <div class="sph-right">
+                        <button class="btn-select-all" onclick="selectAllPart('A')">✓ Select All</button>
+                        <button class="btn-deselect-all" onclick="deselectAllPart('A')">✗ Deselect All</button>
+                    </div>
+                </div>
+                <div class="questions-grid" id="partA-questions">
+                    <!-- Questions inserted by JavaScript -->
+                </div>
+            </div>
+
+            <!-- PART B SECTION -->
+            <div class="selection-part-section" id="partB-section">
+                <div class="selection-part-header">
+                    <div class="sph-left">
+                        <span class="sph-part-name">PART B</span>
+                        <span class="sph-part-type">Short Answer</span>
+                        <span class="sph-marks-info" id="partB-info"></span>
+                    </div>
+                    <div class="sph-right">
+                        <button class="btn-select-all" onclick="selectAllPart('B')">✓ Select All</button>
+                        <button class="btn-deselect-all" onclick="deselectAllPart('B')">✗ Deselect All</button>
+                    </div>
+                </div>
+                <div class="questions-grid" id="partB-questions">
+                    <!-- Questions inserted by JavaScript -->
+                </div>
+            </div>
+
+            <!-- PART C SECTION -->
+            <div class="selection-part-section" id="partC-section">
+                <div class="selection-part-header">
+                    <div class="sph-left">
+                        <span class="sph-part-name">PART C</span>
+                        <span class="sph-part-type">Long Answer</span>
+                        <span class="sph-marks-info" id="partC-info"></span>
+                    </div>
+                    <div class="sph-right">
+                        <button class="btn-select-all" onclick="selectAllPart('C')">✓ Select All</button>
+                        <button class="btn-deselect-all" onclick="deselectAllPart('C')">✗ Deselect All</button>
+                    </div>
+                </div>
+                <div class="questions-grid" id="partC-questions">
+                    <!-- Questions inserted by JavaScript -->
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ERROR / WARNING MESSAGES -->
+        <div class="error-message" id="errorMsg" style="display:none;">
+            <span class="error-icon">⚠️</span>
+            <span id="errorText">Please select questions totaling exactly the required marks.</span>
+        </div>
+
+        <div class="warning-message" id="warningMsg" style="display:none;">
+            <span class="warning-icon">⚠️</span>
+            <span id="warningText">Selected marks don't match the required total.</span>
+        </div>
+
+        <!-- NAVIGATION BUTTONS -->
+        <div class="btn-container btn-two">
+            <button class="btn-back" onclick="goToPage3()">
+                <span class="btn-arrow-left">←</span> Back to Configuration
+            </button>
+            <button class="btn-next btn-generate-final" id="btnGenerateFinal" onclick="generateFinalPaper()">
+                Generate Final Question Paper <span class="btn-arrow">→</span>
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- JavaScript for Page 4 -->
+<script src="../static/js/page4.js"></script>
+
+</body>
+</html>

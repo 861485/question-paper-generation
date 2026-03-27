@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QPG System – Configure Questions</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     PAGE 3: BLOOM'S TAXONOMY & QUESTION CONFIGURATION
+     
+     This page lets the user select a Bloom's Taxonomy level 
+     for EACH question slot in the exam paper.
+     
+     The layout shows:
+       - A Bloom's Taxonomy reference pyramid on the left
+       - Question configuration grid on the right
+       - Each question has a dropdown to select its Bloom's level
+     
+     Bloom's Levels (lowest to highest):
+       1. Remember    – Recall facts
+       2. Understand  – Explain ideas
+       3. Apply       – Use concepts
+       4. Analyze     – Break down info
+       5. Evaluate    – Judge/critique
+       6. Create      – Design/build
+     ============================================================ -->
+
+<div class="app-container">
+
+    <!-- LEFT SIDEBAR: Progress Indicator -->
+    <div class="sidebar">
+        <div class="logo-area">
+            <div class="logo-icon">QPG</div>
+            <div class="logo-text">Question Paper<br>Generator</div>
+        </div>
+        <nav class="progress-nav">
+            <div class="progress-step completed" id="step1">
+                <div class="step-number">✓</div>
+                <div class="step-label">Basic Details</div>
+            </div>
+            <div class="step-connector completed"></div>
+            <div class="progress-step completed" id="step2">
+                <div class="step-number">✓</div>
+                <div class="step-label">Upload Syllabus</div>
+            </div>
+            <div class="step-connector completed"></div>
+            <div class="progress-step active" id="step3">
+                <div class="step-number">3</div>
+                <div class="step-label">Configure Questions</div>
+            </div>
+            <div class="step-connector"></div>
+            <div class="progress-step" id="step4">
+                <div class="step-number">4</div>
+                <div class="step-label">Question Paper</div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <div class="page-header">
+            <h1>Bloom's Taxonomy Configuration</h1>
+            <p class="page-subtitle">Select a Bloom's Taxonomy level for each question in your exam paper</p>
+        </div>
+
+        <div class="config-layout">
+
+            <!-- LEFT: Bloom's Taxonomy Reference Pyramid -->
+            <div class="bloom-reference">
+                <div class="bloom-card">
+                    <h3 class="bloom-ref-title">📊 Bloom's Taxonomy</h3>
+                    <p class="bloom-ref-subtitle">Levels from lowest to highest cognitive order</p>
+                    <div class="bloom-pyramid">
+                        <div class="pyramid-level create">
+                            <div class="pyramid-label">Create</div>
+                            <div class="pyramid-verbs">Design, Develop, Propose</div>
+                        </div>
+                        <div class="pyramid-level evaluate">
+                            <div class="pyramid-label">Evaluate</div>
+                            <div class="pyramid-verbs">Evaluate, Justify, Critique</div>
+                        </div>
+                        <div class="pyramid-level analyze">
+                            <div class="pyramid-label">Analyze</div>
+                            <div class="pyramid-verbs">Analyze, Compare, Examine</div>
+                        </div>
+                        <div class="pyramid-level apply">
+                            <div class="pyramid-label">Apply</div>
+                            <div class="pyramid-verbs">Apply, Solve, Demonstrate</div>
+                        </div>
+                        <div class="pyramid-level understand">
+                            <div class="pyramid-label">Understand</div>
+                            <div class="pyramid-verbs">Explain, Describe, Summarize</div>
+                        </div>
+                        <div class="pyramid-level remember">
+                            <div class="pyramid-label">Remember</div>
+                            <div class="pyramid-verbs">Define, List, Identify, Name</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Fill Buttons -->
+                <div class="quick-fill-card">
+                    <h4>⚡ Quick Fill</h4>
+                    <p>Set all questions in a part to the same level:</p>
+                    <div class="quick-fill-btns">
+                        <button class="qf-btn" onclick="quickFillPart('A', 'Remember')">Part A → Remember</button>
+                        <button class="qf-btn" onclick="quickFillPart('B', 'Apply')">Part B → Apply</button>
+                        <button class="qf-btn" onclick="quickFillPart('C', 'Analyze')">Part C → Analyze</button>
+                        <button class="qf-btn qf-auto" onclick="autoFillAll()">🎲 Auto-Fill All</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: Question Configuration Grid -->
+            <div class="config-right">
+                <div class="form-card config-card">
+
+                    <!-- MARKS SUMMARY at the top -->
+                    <div class="marks-summary" id="marksSummary">
+                        <!-- Filled dynamically by JS based on exam type -->
+                    </div>
+
+                    <!-- PART A Questions Grid -->
+                    <div class="part-section" id="partA-section">
+                        <div class="part-section-header partA-header">
+                            <span class="part-label">PART A</span>
+                            <span class="part-type-badge">MCQ</span>
+                            <span class="part-marks" id="partA-marks"></span>
+                        </div>
+                        <div class="questions-grid" id="partA-grid">
+                            <!-- Questions inserted by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- PART B Questions Grid -->
+                    <div class="part-section" id="partB-section">
+                        <div class="part-section-header partB-header">
+                            <span class="part-label">PART B</span>
+                            <span class="part-type-badge">Short Answer</span>
+                            <span class="part-marks" id="partB-marks"></span>
+                        </div>
+                        <div class="questions-grid" id="partB-grid">
+                            <!-- Questions inserted by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- PART C Questions Grid -->
+                    <div class="part-section" id="partC-section">
+                        <div class="part-section-header partC-header">
+                            <span class="part-label">PART C</span>
+                            <span class="part-type-badge">Long Answer</span>
+                            <span class="part-marks" id="partC-marks"></span>
+                        </div>
+                        <div class="questions-grid" id="partC-grid">
+                            <!-- Questions inserted by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Validation Error -->
+                    <div class="error-message" id="errorMsg" style="display:none;">
+                        <span class="error-icon">⚠️</span>
+                        <span id="errorText">Please select Bloom's level for all questions.</span>
+                    </div>
+
+                    <!-- NAVIGATION BUTTONS -->
+                    <div class="btn-container btn-two">
+                        <button class="btn-back" onclick="goToPage2()">
+                            <span class="btn-arrow-left">←</span> Back
+                        </button>
+                        <button class="btn-next btn-generate" onclick="generatePaper()">
+                            Generate Paper <span class="btn-arrow">→</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript for Page 3 -->
+<script src="../static/js/page3.js"></script>
+
+</body>
+</html>

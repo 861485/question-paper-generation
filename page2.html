@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QPG System – Upload Syllabus</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     PAGE 2: SYLLABUS UPLOAD
+     User uploads a syllabus file in one of these formats:
+       - PDF
+       - DOC / DOCX
+       - Image (JPG / PNG) → OCR is used
+     After upload, the backend extracts text and topics.
+     ============================================================ -->
+
+<div class="app-container">
+
+    <!-- LEFT SIDEBAR: Progress Indicator -->
+    <div class="sidebar">
+        <div class="logo-area">
+            <div class="logo-icon">QPG</div>
+            <div class="logo-text">Question Paper<br>Generator</div>
+        </div>
+        <nav class="progress-nav">
+            <div class="progress-step completed" id="step1">
+                <div class="step-number">✓</div>
+                <div class="step-label">Basic Details</div>
+            </div>
+            <div class="step-connector completed"></div>
+            <div class="progress-step active" id="step2">
+                <div class="step-number">2</div>
+                <div class="step-label">Upload Syllabus</div>
+            </div>
+            <div class="step-connector"></div>
+            <div class="progress-step" id="step3">
+                <div class="step-number">3</div>
+                <div class="step-label">Configure Questions</div>
+            </div>
+            <div class="step-connector"></div>
+            <div class="progress-step" id="step4">
+                <div class="step-number">4</div>
+                <div class="step-label">Question Paper</div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="main-content">
+        <div class="page-header">
+            <h1>Upload Syllabus</h1>
+            <p class="page-subtitle">Upload your syllabus file to extract topics and keywords automatically</p>
+        </div>
+
+        <div class="form-card">
+
+            <!-- Supported Formats Info -->
+            <div class="formats-info">
+                <span class="format-badge pdf">PDF</span>
+                <!-- <span class="format-badge doc">DOC</span> -->
+                <!-- <span class="format-badge docx">DOCX</span> -->
+                <span class="format-badge img">JPG</span>
+                <span class="format-badge img">PNG</span>
+                <span class="formats-label">Supported Formats</span>
+            </div>
+
+            <!-- DRAG AND DROP UPLOAD AREA -->
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📁</div>
+                <div class="upload-text">
+                    <p class="upload-title">Drag & Drop your syllabus file here</p>
+                    <p class="upload-subtitle">or click to browse</p>
+                </div>
+                <!-- Hidden file input -->
+                <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" style="display:none">
+            </div>
+
+            <!-- FILE PREVIEW (shown after file is selected) -->
+            <div class="file-preview" id="filePreview" style="display:none;">
+                <div class="file-preview-icon" id="fileIcon">📄</div>
+                <div class="file-preview-info">
+                    <div class="file-name" id="fileName">filename.pdf</div>
+                    <div class="file-size" id="fileSize">0 KB</div>
+                </div>
+                <div class="file-remove" onclick="removeFile()">✕</div>
+            </div>
+
+            <!-- UPLOAD PROGRESS (shown during upload) -->
+            <div class="upload-progress" id="uploadProgress" style="display:none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width:0%"></div>
+                </div>
+                <p class="progress-text" id="progressText">Uploading file...</p>
+            </div>
+
+            <!-- EXTRACTED TOPICS PREVIEW (shown after successful extraction) -->
+            <div class="topics-preview" id="topicsPreview" style="display:none;">
+                <div class="topics-header">
+                    <span class="topics-icon">🔍</span>
+                    <h3>Extracted Topics</h3>
+                    <span class="topics-count" id="topicsCount">0 topics found</span>
+                </div>
+                <div class="topics-list" id="topicsList">
+                    <!-- Topics will be inserted dynamically by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Validation / Error Message -->
+            <div class="error-message" id="errorMsg" style="display:none;">
+                <span class="error-icon">⚠️</span>
+                <span id="errorText">Please upload a syllabus file.</span>
+            </div>
+
+            <!-- SUCCESS MESSAGE -->
+            <div class="success-message" id="successMsg" style="display:none;">
+                <span class="success-icon">✅</span>
+                <span id="successText">Topics extracted successfully!</span>
+            </div>
+
+            <!-- NAVIGATION BUTTONS -->
+            <div class="btn-container btn-two">
+                <button class="btn-back" onclick="goToPage1()">
+                    <span class="btn-arrow-left">←</span> Back
+                </button>
+                <button class="btn-next" id="btnNext" onclick="goToPage3()" disabled>
+                    Next <span class="btn-arrow">→</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript for Page 2 -->
+<script src="../static/js/page2.js"></script>
+
+</body>
+</html>

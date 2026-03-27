@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EITHER/OR Question Test</title>
+    <style>
+        .either-or-choice-card {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 10px 12px;
+            margin: 8px 0;
+        }
+        .choice-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .choice-label {
+            font-size: 13px;
+            font-weight: 800;
+            color: #0f3460;
+        }
+        .or-divider {
+            text-align: center;
+            font-size: 11px;
+            font-weight: 800;
+            color: #e94560;
+            margin: 10px 0;
+            padding: 4px 0;
+            border-top: 1px solid #e0e0e0;
+            border-bottom: 1px solid #e0e0e0;
+            letter-spacing: 1.5px;
+        }
+        .qsc-bloom-badge {
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 700;
+            color: #fff;
+        }
+        .qsc-question-text {
+            font-size: 13px;
+            color: #333;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <h2>EITHER/OR Question Rendering Test</h2>
+    
+    <div id="test-container"></div>
+
+    <script>
+        const BLOOM_COLORS = {
+            'Remember': '#3498db',
+            'Understand': '#2ecc71',
+            'Apply': '#f39c12',
+            'Analyze': '#9b59b6',
+            'Evaluate': '#e74c3c',
+            'Create': '#e91e63'
+        };
+
+        const testQuestion = {
+            question_number: 1,
+            type: 'EITHER_OR',
+            marks: 5,
+            choices: [
+                {
+                    sub_question: 'a',
+                    question: 'Explain the concept of Data Structures with suitable examples.',
+                    bloom_level: 'Understand',
+                    marks: 5,
+                    type: 'Short Answer'
+                },
+                {
+                    sub_question: 'b',
+                    question: 'Apply the Stack data structure to solve the Tower of Hanoi problem.',
+                    bloom_level: 'Apply',
+                    marks: 5,
+                    type: 'Short Answer'
+                }
+            ]
+        };
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function renderQuestion(question) {
+            let html = '<div style="border: 2px solid #ccc; padding: 20px; border-radius: 8px;">';
+            html += `<h3>Q${question.question_number} (${question.marks} Marks)</h3>`;
+            
+            if (question.type === 'EITHER_OR' && question.choices) {
+                console.log('Rendering EITHER/OR question with', question.choices.length, 'choices');
+                
+                let choicesHTML = '';
+                question.choices.forEach((choice, idx) => {
+                    const bloomColor = BLOOM_COLORS[choice.bloom_level] || '#888888';
+                    
+                    choicesHTML += `
+                        <div class="either-or-choice-card">
+                            <div class="choice-header">
+                                <span class="choice-label">(${choice.sub_question})</span>
+                                <span class="qsc-bloom-badge" style="background-color: ${bloomColor}">
+                                    ${choice.bloom_level}
+                                </span>
+                            </div>
+                            <div class="qsc-question-text">${escapeHtml(choice.question)}</div>
+                        </div>
+                    `;
+                    
+                    if (idx === 0 && question.choices.length > 1) {
+                        choicesHTML += '<div class="or-divider">OR</div>';
+                    }
+                });
+                
+                html += choicesHTML;
+            }
+            
+            html += '</div>';
+            return html;
+        }
+
+        document.getElementById('test-container').innerHTML = renderQuestion(testQuestion);
+        console.log('Test question:', testQuestion);
+    </script>
+</body>
+</html>

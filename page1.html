@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QPG System – Basic Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- LEFT SIDEBAR -->
+    <div class="sidebar">
+        <div class="logo-area">
+            <div class="logo-icon">QPG</div>
+            <div class="logo-text">Question Paper<br>Generator</div>
+        </div>
+        <nav class="progress-nav">
+            <div class="progress-step active" id="step1">
+                <div class="step-number">1</div>
+                <div class="step-label">Basic Details</div>
+            </div>
+            <div class="step-connector"></div>
+            <div class="progress-step" id="step2">
+                <div class="step-number">2</div>
+                <div class="step-label">Upload Syllabus</div>
+            </div>
+            <div class="step-connector"></div>
+            <div class="progress-step" id="step3">
+                <div class="step-number">3</div>
+                <div class="step-label">Configure Questions</div>
+            </div>
+            <div class="step-connector"></div>
+            <div class="progress-step" id="step4">
+                <div class="step-number">4</div>
+                <div class="step-label">Question Paper</div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <div class="page-header">
+            <h1>Basic Details</h1>
+            <p class="page-subtitle">Fill in the subject information and select the examination type</p>
+        </div>
+
+
+            <!-- Department -->
+            <div class="form-group">
+                <label for="department">🏛️ Select Department <span class="required">*</span></label>
+                <select id="department">
+                    <option value="" disabled selected>-- Choose Department --</option>
+                    <option value="CS">CS – COMPUTER Science</option>
+                    <option value="EN">EN – ENGLISH</option>
+                    <option value="CHE">CHE – CHEMISTRY</option>
+                    <option value="COM">COM – COMMERCE</option>
+                    <option value="IB">IB – INTERNATIONAL BUSINESS</option>
+                    <option value="BCOM">BCOM – BCOM</option>
+                    <option value="CA">BCA – BCA</option>
+                </select>
+            </div>
+
+
+            <!-- Subject Name -->
+            <div class="form-group">
+                <label for="subjectName">📚 Subject Name (Title) <span class="required">*</span></label>
+                <input type="text" id="subjectName" placeholder="e.g., Data Structures and Algorithms" autocomplete="off">
+                <span class="field-hint">Enter the full name of the subject</span>
+            </div>
+
+
+            <!-- Exam Type -->
+            <div class="form-group">
+                <label>📝 Select Examination Type <span class="required">*</span></label>
+                <div class="exam-type-cards">
+                    <!-- Internal Exam -->
+                    <div class="exam-card" id="card-internal" onclick="selectExamType('internal')">
+                        <div class="exam-card-header">
+                            <input type="radio" name="examType" id="radio-internal" value="internal">
+                            <label for="radio-internal">Internal Examination</label>
+                        </div>
+                        <div class="marks-badge">30 Marks</div>
+                    </div>
+
+                    <!-- University / Model -->
+                    <div class="exam-card" id="card-university" onclick="selectExamType('university')">
+                        <div class="exam-card-header">
+                            <input type="radio" name="examType" id="radio-university" value="university">
+                            <label for="radio-university"> Model Examination</label>
+                        </div>
+                        <div class="marks-badge">75 Marks</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error message -->
+            <div class="error-message" id="errorMsg" style="display:none;">
+                <span id="errorText"></span>
+            </div>
+
+            <!-- Next Button -->
+            <div class="btn-container">
+                <button id="nextBtn" type="button">Next</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JS -->
+<script src="{{ url_for('static', filename='js/page1.js') }}"></script>
+</body>
+</html>
